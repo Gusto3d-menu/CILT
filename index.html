@@ -14,9 +14,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding-bottom: 84px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .contenedor {
       position: relative;
@@ -28,24 +29,78 @@
       height: auto;
       display: block;
     }
-    .btn-whatsapp {
+    /* Área clicable sobre el botón de WhatsApp del flyer */
+    .zona-clic-imagen {
       position: absolute;
-      bottom: 3%;
-      left: 8%;
-      width: 84%;
-      height: 17%;
+      bottom: 2%;
+      left: 6%;
+      width: 88%;
+      height: 19%;
       cursor: pointer;
+    }
+    /* Barra inferior fija para que se note al instante que es interactiva */
+    .barra-whatsapp {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #128c7e;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+      z-index: 100;
+    }
+    .btn-whatsapp-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 448px;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      animation: pulso 2s infinite;
+    }
+    .btn-whatsapp-cta:active {
+      transform: scale(0.98);
+    }
+    @keyframes pulso {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+      }
     }
   </style>
 </head>
 <body>
   <div class="contenedor">
     <img src="perdidadepeso.jpg" alt="Programa de Pérdida de Peso - Centro Integral La Trinidad">
-    <a class="btn-whatsapp"
+    <a class="zona-clic-imagen"
        href="https://wa.me/584166232706?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Escribir por WhatsApp al Centro Integral La Trinidad">
+       aria-label="Escribir por WhatsApp al 0416 6232706">
+    </a>
+  </div>
+
+  <div class="barra-whatsapp">
+    <a class="btn-whatsapp-cta"
+       href="https://wa.me/584166232706?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.5 1.34 5.02L2 22l5.14-1.35A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.22c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.36.08.13.08.76-.16 1.44z"/>
+      </svg>
+      <span>Escribir por WhatsApp • 0416 6232706</span>
     </a>
   </div>
 </body>
