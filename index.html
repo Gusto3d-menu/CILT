@@ -35,32 +35,20 @@
       height: auto;
       display: block;
     }
-    /* Botón destacado flotando sobre la parte inferior de la imagen */
-    .btn-sobre-imagen {
+    /* Área invisible clicable sobre el botón original de la imagen */
+    .zona-whatsapp {
       position: absolute;
-      bottom: 2.2%;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 2%;
+      left: 6%;
       width: 88%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 18px;
+      height: 19%;
       border-radius: 999px;
-      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: 0.2px;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       overflow: hidden;
-      z-index: 10;
-      animation: latidoBoton 2.3s ease-in-out infinite;
+      cursor: pointer;
+      display: block;
     }
-    .btn-sobre-imagen::before {
+    /* Destello sutil sobre el diseño original para invitar al clic */
+    .zona-whatsapp::after {
       content: "";
       position: absolute;
       top: 0;
@@ -70,19 +58,11 @@
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0.32),
         transparent
       );
       transform: skewX(-22deg);
-      animation: destelloBoton 3s ease-in-out infinite;
-    }
-    .btn-sobre-imagen:active {
-      transform: translateX(-50%) scale(0.96);
-    }
-    .icono-wa {
-      display: inline-flex;
-      flex-shrink: 0;
-      animation: vaiven 2.4s ease-in-out infinite;
+      animation: destello 3.2s ease-in-out infinite;
     }
 
     @keyframes entrarTarjeta {
@@ -91,17 +71,7 @@
         transform: translateY(0) scale(1);
       }
     }
-    @keyframes latidoBoton {
-      0%, 100% {
-        transform: translateX(-50%) scale(1);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(37, 211, 102, 0.75);
-      }
-      50% {
-        transform: translateX(-50%) scale(1.03);
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 0 10px rgba(37, 211, 102, 0);
-      }
-    }
-    @keyframes destelloBoton {
+    @keyframes destello {
       0%, 60% {
         left: -120%;
       }
@@ -109,34 +79,13 @@
         left: 160%;
       }
     }
-    @keyframes vaiven {
-      0%, 100% {
-        transform: rotate(0deg);
-      }
-      15% {
-        transform: rotate(-12deg);
-      }
-      30% {
-        transform: rotate(10deg);
-      }
-      45% {
-        transform: rotate(0deg);
-      }
-    }
 
     @media (prefers-reduced-motion: reduce) {
       .contenedor,
-      .btn-sobre-imagen,
-      .btn-sobre-imagen::before,
-      .icono-wa {
+      .zona-whatsapp::after {
         animation: none !important;
         opacity: 1 !important;
-      }
-      .contenedor {
         transform: none !important;
-      }
-      .btn-sobre-imagen {
-        transform: translateX(-50%) !important;
       }
     }
   </style>
@@ -144,17 +93,11 @@
 <body>
   <div class="contenedor">
     <img src="perdidadepeso.jpg" alt="Programa de Pérdida de Peso - Centro Integral La Trinidad">
-    <a class="btn-sobre-imagen"
+    <a class="zona-whatsapp"
        href="https://wa.me/584166232706?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso"
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Escribir por WhatsApp al 0416 6232706">
-      <span class="icono-wa">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.5 1.34 5.02L2 22l5.14-1.35A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.22c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.36.08.13.08.76-.16 1.44z"/>
-        </svg>
-      </span>
-      <span>WHATSAPP • 0416 6232706</span>
     </a>
   </div>
 </body>
