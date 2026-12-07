@@ -25,7 +25,7 @@
       height: auto;
       display: block;
     }
-    /* Espacio destacado sobre la imagen para indicar vínculo a WhatsApp */
+    /* Espacio destacado con resplandor animado sobre la imagen */
     .btn-whatsapp {
       position: absolute;
       bottom: 3%;
@@ -33,35 +33,82 @@
       width: 84%;
       height: 17%;
       cursor: pointer;
-      border-radius: 16px;
-      border: 2px solid rgba(37, 211, 102, 0.9);
-      background: rgba(37, 211, 102, 0.12);
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.55);
-      animation: resaltarEspacio 2.2s ease-in-out infinite;
+      border-radius: 18px;
+      border: 2px solid #4ade80;
+      background: rgba(37, 211, 102, 0.16);
+      overflow: hidden;
       box-sizing: border-box;
+      text-decoration: none;
+      animation: pulsoResplandor 1.8s ease-in-out infinite;
     }
+    /* Haz de luz que recorre el espacio de lado a lado */
+    .btn-whatsapp::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -80%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        rgba(74, 222, 128, 0.45),
+        transparent
+      );
+      transform: skewX(-24deg);
+      animation: barridoLuz 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    /* Etiqueta animada que indica que se puede tocar para ir a WhatsApp */
     .etiqueta-wa {
       position: absolute;
-      top: -11px;
-      right: 12px;
+      top: 6px;
+      right: 10px;
       background-color: #25d366;
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 2px 8px;
+      letter-spacing: 0.3px;
+      padding: 3px 9px;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       text-transform: uppercase;
+      z-index: 2;
+      animation: reboteEtiqueta 1.8s ease-in-out infinite;
     }
-    @keyframes resaltarEspacio {
+
+    @keyframes pulsoResplandor {
       0%, 100% {
-        box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
-        border-color: rgba(37, 211, 102, 0.75);
+        box-shadow:
+          0 0 10px rgba(37, 211, 102, 0.55),
+          inset 0 0 10px rgba(37, 211, 102, 0.25);
+        border-color: rgba(74, 222, 128, 0.8);
       }
       50% {
-        box-shadow: 0 0 24px rgba(37, 211, 102, 0.9);
+        box-shadow:
+          0 0 28px rgba(37, 211, 102, 1),
+          0 0 42px rgba(74, 222, 128, 0.65),
+          inset 0 0 18px rgba(255, 255, 255, 0.3);
         border-color: #ffffff;
+      }
+    }
+
+    @keyframes barridoLuz {
+      0% {
+        left: -80%;
+      }
+      65%, 100% {
+        left: 140%;
+      }
+    }
+
+    @keyframes reboteEtiqueta {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.07);
       }
     }
   </style>
@@ -73,7 +120,7 @@
        href="https://wa.me/584166232706?text=Hola,%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso"
        target="_blank"
        aria-label="Escribir por WhatsApp">
-      <span class="etiqueta-wa">WhatsApp</span>
+      <span class="etiqueta-wa">Toca • WhatsApp</span>
     </a>
   </div>
 </body>
