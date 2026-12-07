@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Programa de Pérdida de Peso - Centro Integral La Trinidad</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
     body {
       margin: 0;
       background-color: #0b192c;
@@ -16,7 +13,7 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: sans-serif;
     }
     .contenedor {
       position: relative;
@@ -28,6 +25,7 @@
       height: auto;
       display: block;
     }
+    /* Área invisible clicable sobre el botón de WhatsApp de la imagen */
     .btn-whatsapp {
       position: absolute;
       bottom: 3%;
@@ -41,11 +39,10 @@
 <body>
   <div class="contenedor">
     <img src="perdidadepeso.jpg" alt="Programa de Pérdida de Peso - Centro Integral La Trinidad">
-    <a class="btn-whatsapp"
-       href="https://wa.me/584166232706?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Escribir por WhatsApp al Centro Integral La Trinidad">
+    <a class="btn-whatsapp" 
+       href="https://wa.me/584166232706?text=Hola,%20me%20interesa%20informaci%C3%B3n%20sobre%20el%20Programa%20de%20P%C3%A9rdida%20de%20Peso" 
+       target="_blank" 
+       aria-label="Escribir por WhatsApp">
     </a>
   </div>
 </body>
